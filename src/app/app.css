@@ -1,0 +1,38 @@
+.cabecera {
+  background-color: #111827;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar {
+  background-color: #111827;
+}
+
+.navbar-brand {
+  font-size: 24px;
+}
+
+.nav-link {
+  font-weight: 600;
+}
+
+.contenido-principal {
+  min-height: calc(100vh - 150px);
+  background-color: #f3f4f6;
+}
+
+.footer {
+  background-color: #111827;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.footer p {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.footer span {
+  display: block;
+  font-size: 14px;
+}

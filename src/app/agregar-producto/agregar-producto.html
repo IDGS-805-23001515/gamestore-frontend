@@ -1,0 +1,65 @@
+<div class="card formulario-card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="mb-1">
+          {{ modoEdicion ? 'Editar producto' : 'Nuevo producto' }}
+        </h2>
+        <p class="text-muted mb-0">
+          Captura la información del producto.
+        </p>
+      </div>
+
+      <a [routerLink]="['/productos']" class="btn btn-outline-secondary">
+        Volver
+      </a>
+    </div>
+
+    <form (ngSubmit)="guardarProducto()">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Nombre del producto</label>
+          <input type="text" class="form-control" name="nombre" [(ngModel)]="producto.nombre" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Precio</label>
+          <input type="number" class="form-control" name="precio" [(ngModel)]="producto.precio" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Categoría</label>
+          <select class="form-select" name="idCategoria" [(ngModel)]="producto.idCategoria" required>
+            <option [ngValue]="1">Acción</option>
+            <option [ngValue]="2">Deportes</option>
+            <option [ngValue]="3">RPG</option>
+            <option [ngValue]="4">Aventura</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">URL de imagen</label>
+          <input type="text" class="form-control" name="imagen" [(ngModel)]="producto.imagen" placeholder="https://...">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-control" rows="4" name="descripcion" [(ngModel)]="producto.descripcion"
+            required></textarea>
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary">
+            {{ modoEdicion ? 'Guardar cambios' : 'Agregar producto' }}
+          </button>
+
+          <a [routerLink]="['/productos']" class="btn btn-outline-secondary">
+            Cancelar
+          </a>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
